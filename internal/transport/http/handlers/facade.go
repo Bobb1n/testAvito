@@ -61,12 +61,7 @@ func (h *HandlerFacade) handleServiceError(ctx context.Context, w http.ResponseW
 		return
 	}
 
-	if httpErr := repositoryerrors.ToHTTPError(err); httpErr != nil {
-		h.writeError(w, httpErr.StatusCode(), httpErr.Code(), httpErr.Message())
-		return
-	}
-
-	if httpErr := usecaseerrors.ToHTTPError(err); httpErr != nil {
+	if httpErr := httperrors.ToHTTPError(err); httpErr != nil {
 		h.writeError(w, httpErr.StatusCode(), httpErr.Code(), httpErr.Message())
 		return
 	}
