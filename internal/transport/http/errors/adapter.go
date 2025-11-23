@@ -64,3 +64,4 @@ func convertUsecaseError(err error) HTTPError {
 		return nil
 	}
 }
+
