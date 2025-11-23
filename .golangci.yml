@@ -1,0 +1,67 @@
+run:
+  timeout: 5m
+  modules-download-mode: readonly
+  issues:
+    exclude-dirs:
+      - vendor
+    exclude-files:
+      - ".*\\.pb\\.go$"
+      - ".*\\.gen\\.go$"
+
+linters:
+  enable:
+    - errcheck
+    - errorlint
+    - err113
+    - staticcheck
+    - unused
+    - ineffassign
+    - gosec
+    - gocyclo
+    - gocognit
+    - dupl
+    - misspell
+    - unparam
+    - unconvert
+
+  disable:
+    - godot
+    - revive
+    - cyclop
+    - gocritic
+    - nakedret
+    - copyloopvar
+
+linters-settings:
+  gocyclo:
+    min-complexity: 20
+
+  gocognit:
+    min-complexity: 20
+
+  dupl:
+    threshold: 100
+
+  gosec:
+    severity: medium
+    confidence: medium
+    excludes:
+      - G104
+      - G501
+
+  errcheck:
+    check-type-assertions: true
+    check-blank: false
+
+issues:
+  exclude-use-default: false
+  max-issues-per-linter: 0
+  max-same-issues: 0
+
+  exclude-rules:
+    - path: ".*\\.pb\\.go$"
+      linters:
+        - all
+    - path: ".*\\.gen\\.go$"
+      linters:
+        - all
